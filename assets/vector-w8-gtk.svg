@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" width="1200" height="166" viewBox="0 0 1200 166" role="img" aria-labelledby="title desc">
+  <title id="title">Vector W8 GTK 3</title>
+  <desc id="desc">A forward-slanted amber wordmark on a dark instrument badge, with GTK 3 in reverse lettering.</desc>
+  <metadata>
+    <rdf:RDF>
+      <cc:Work rdf:about="">
+        <dc:title>Vector W8 GTK 3</dc:title>
+        <dc:source rdf:resource="https://commons.wikimedia.org/wiki/File:Vector_W8_car_badge.jpg"/>
+        <dc:description>Lettering redrawn from In Vitrio’s Vector W8 car badge photograph. New proportions, amber palette and GTK 3 inscription.</dc:description>
+        <cc:license rdf:resource="https://creativecommons.org/licenses/by-sa/4.0/"/>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <path fill="#100601" stroke="#944908" stroke-width="3" d="M3 3H1197L1138 163H62Z"/>
+  <path fill="none" stroke="#c97814" stroke-width="2" d="M17 13H1183L1131 153H69Z"/>
+  <g id="vector" fill="#de922d" transform="translate(73 31) scale(.93 1)">
+    <path id="V" d="M-24 0H17L31 54L89 0H119L12 107Z"/>
+    <path fill="#c97814" d="M25 0H75L35 38Z"/>
+    <g transform="matrix(1 0 -1 1 131 0)" fill-rule="evenodd">
+      <path id="E" d="M0 0H104V17H0ZM0 28H76V45H0ZM0 59H104V103H0Z"/>
+      <path id="C" d="M117 0H197V17H148V58H218V94L209 103H117Z"/>
+      <path id="T" d="M210 0H304V17H273V103H243V17H210Z"/>
+      <path id="O" d="M317 0H414V94L405 103H317ZM348 17V58H383V17Z"/>
+      <path id="R" d="M428 0H531V39L521 49H501L605 103H552L465 59V42H495V17H458V103H428Z"/>
+    </g>
+  </g>
+  <g id="w8" fill="#f0aa45" fill-rule="evenodd" transform="translate(685 34)">
+    <path id="W" d="M0 15L17 0V37L53 0V37L90 0H116L32 84V50L0 84Z"/>
+    <path d="M95 35H113L97 51H79Z" fill="#c97814"/>
+    <path id="eight" transform="matrix(1 0 -1 1 158 0)" d="M8 0H82L88 6V34L80 42L88 48V76L80 84H5L0 79V50L8 42L0 35V8ZM27 16V33H61V16ZM27 51V68H61V51Z"/>
+    <path fill="#944908" d="M64 99L70 93H151L145 99Z"/>
+  </g>
+  <path fill="#c97814" d="M966 31H1157L1119 134H863Z"/>
+  <g id="gtk3" fill="#200c03" transform="matrix(.91 0 -.36 1 968 62)">
+    <path id="G" d="M6 0H36V9H11V33H26V25H18V17H36V42H6L0 36V6Z"/>
+    <path id="T2" d="M42 0H78V9H65V42H55V9H42Z"/>
+    <path id="K" d="M84 0H95V16L110 0H123L104 20L124 42H110L95 25V42H84Z"/>
+    <path id="three" d="M141 0H169L175 6V16L170 21L175 26V36L169 42H141V33H164V25H148V17H164V9H141Z"/>
+  </g>
+</svg>
