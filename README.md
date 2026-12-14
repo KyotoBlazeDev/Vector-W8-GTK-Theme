@@ -1,7 +1,7 @@
 <img width="1200" height="166" alt="vector-w8-gtk" src="https://github.com/user-attachments/assets/b8ac51ba-1d5e-4da9-8b32-02a189a1fd53" />
 
 # Vector-W8-GTK-Theme
-A Vector W8-inspired GTK themes for XFCE, made for the standard and HiDPI scaling.
+A Vector W8-inspired GTK 3 and GTK 4 theme for Xfce with standard and HiDPI window frames.
 
 <img width="2560" height="1600" alt="Cuplikan Layar_2026-12-14_21-21-25" src="https://github.com/user-attachments/assets/8d1ce020-7140-432d-855b-1a3c5c5ef6df" />
 
@@ -23,8 +23,137 @@ An opaque notification keeps the exit message readable over terminal output. The
 
 ![Terminal exit banner with an unchecked reminder option and the Relaunch button pressed](assets/previews/terminal-banner.png)
 
+### GTK 4 Volume Control
+
+![Volume Control with amber sliders and an inverted Output Devices tab](assets/previews/volume-control.png)
+
 ## Background
 Vector W8 (1989–1993) was a sports car produced by the American automotive manufacturer Vector Aeromotive Corporation from 1989 to 1993. It was one of the few independently designed and built American supercars of its era, created by Gerald Wiegert. Only a very small number of examples were made (roughly 17–22 in total). The car featured a distinctive angular, wedge-shaped body inspired by fighter-jet design, scissor doors, and a twin-turbocharged V8 engine. It remains a rare and notable example of 1980s–1990s American supercar ambition.
 
 ## Replication for GTK theme in Xfce
-I replicated the Vector W8 screen colors from several web sources we adapted; it's now independent of the replica colors to make it look more fighter jet-inspired. The GTK version currently supports GTK 3. GTK 4 is planned for GNOME, XFCE 4.22, and other desktop environments.
+I replicated the Vector W8 screen colors from several web sources we adapted; it's now independent of the replica colors to make it look more fighter jet-inspired.
+
+## Install for your user
+
+Run these commands from the project directory as your regular user. The
+scripts use `/usr/bin/python3` and leave your active Xfce settings unchanged.
+
+```sh
+./install.sh --dry-run
+./install.sh
+```
+
+This installs GTK 3, GTK 4, panel styling, both Xfwm4 scales and prebuilt cursors.
+It uses your existing desktop icons and wallpaper. Earlier installations with
+managed icon themes retain their uninstall records, but updates no longer
+build or install icon packs.
+
+### Activate the theme
+
+1. Open **Settings → Appearance → Style** and choose **Vector W8**.
+2. Open **Settings → Window Manager → Style** and choose **Vector-W8**.
+3. In **Panel Preferences → Appearance**, set **Background → Style** to
+   **None (use system style)** so the panel bezel is visible. The clock, power,
+   and audio plugins pick up readout styling where available. If you use the
+   Xfce Sensors plugin, set its displayed sensor colors to `#C97814` in the
+   plugin preferences for matching amber text.
+
+The theme supports GTK 3 and GTK 4 applications, the GTK 3 Xfce panel and Xfwm4 decorations on X11. GTK 2 is unsupported. Applications using libadwaita or custom styles may look different.
+
+If GTK 4 apps keep another theme, check `~/.config/gtk-4.0/gtk.css` for global overrides. Back up any custom rules before changing them. Reopen the affected applications after changing the theme.
+
+## Uninstall and restore
+
+Switch away from Vector W8 in Xfce before removing it. Use the same account
+and XDG paths you used to install it.
+
+```sh
+./uninstall.sh --dry-run
+./uninstall.sh
+```
+
+The first install renames existing destinations to hidden siblings such as
+`.Vector-W8.w8-original`. Updates keep those originals. Uninstall restores
+them and removes components that had no previous copy. If you edit or add
+files inside a managed directory, an update or uninstall saves the whole
+modified directory beside it as `.Vector-W8.w8-saved-<id>` and prints its
+path. Copy your edits back manually if needed.
+Keep the hidden backups and the installation record in
+`${XDG_STATE_HOME:-$HOME/.local/state}/vector-w8/install.json` until removal.
+If an expected backup is missing, restore it at the reported path before
+retrying. A dry run previews destinations without building assets.
+
+## Dashboard references
+
+- [Car and Driver's 1991 road test](https://www.caranddriver.com/reviews/a44174591/1991-vector-w8-twinturbo-by-the-numbers/)
+  describes the illuminated square switches and four-page instrument display.
+- [Road & Track's 1991 first drive](https://www.roadandtrack.com/car-culture/a29216/vector-w8-twin-turbo-first-drive/)
+  describes the matte dashboard and electroluminescent display.
+- [Bring a Trailer's 1993 W8 cockpit reference](https://bringatrailer.com/2014/02/16/aeromotive-engineering-2100-mile-1993-vector-w8-2/)
+  documents the orange-on-black screen behind the theme's readout palette.
+
+## GTK 3 window frames
+
+GTK 3 applications that draw their own title bars use a square near-black frame
+with an amber outline when focused and a bronze outline when inactive. With
+compositing enabled, the resize area extends beyond the visible frame. Tiled,
+maximized and fullscreen windows drop the outer frame when GTK reports those
+states. Restart open GTK 3 applications after updating the theme.
+
+## HiDPI window frames
+
+To follow **Appearance → Settings → Window Scaling** automatically, run
+`./install.sh --auto-hidpi`. The helper uses Python 3 with PyGObject (Gio)
+and starts at Xfce login. To start it immediately, run
+`gio launch "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/vector-w8-hidpi.desktop"`.
+It selects Vector-W8 at 1× and Vector-W8-xhdpi at 2× only while either
+Vector W8 frame theme is selected. Other themes are left alone. This setting
+applies to the whole session. Reinstalling with `./install.sh` preserves a disabled autostart entry.
+Use `./install.sh --auto-hidpi` to enable it again. Disable it in
+**Session and Startup → Application Autostart** and log out and back in,
+or run `./uninstall.sh` to remove all managed components.
+
+### Manual selection
+
+With **Appearance → Settings → Window Scaling** set to **2×**, choose **Vector-W8-xhdpi** in **Window Manager → Style**.
+
+The installer builds these frames automatically. For a manual build, run
+
+```sh
+python3 build-xhdpi.py "${XDG_DATA_HOME:-$HOME/.local/share}/themes/Vector-W8-xhdpi"
+```
+
+Select **Vector-W8** window frames when using 1× scaling. Xfce exposes GTK
+scaling and Xfwm4 decoration size as separate settings.
+[HiDPI settings in the Xubuntu guide](https://docs.xubuntu.org/user/en_GB/settings-hardware.html)
+
+## X11 cursors
+
+The optional Vector W8 Cursors theme includes 24, 32, 48 and 64 px pointers.
+Adwaita supplies other shapes, including busy cursors. For a manual install, preserve the cursor aliases with these commands.
+
+```sh
+mkdir -p "$HOME/.icons"
+cp -a cursors/Vector-W8-Cursors "$HOME/.icons/"
+```
+
+Select **Vector W8 Cursors** in **Settings → Mouse and Touchpad → Theme**.
+Try 24 px at 1× or 48 px at 2×. To rebuild the included files after editing
+the shapes, run `/usr/bin/python3 cursors/build.py` with PyGObject, GdkPixbuf,
+SVG support and `xcursorgen` installed.
+
+## Verification
+
+Run `/usr/bin/python3 tests/theme-assets.py` to check frame
+dimensions, cursor rebuilds and installer rollback copies in a
+temporary directory. GTK CSS parsing requires a graphical session. The cursor
+check requires `xcursorgen`.
+
+Run `bash tests/auto-hidpi.sh` to exercise scale changes, theme selection,
+Xfconf restarts and autostart preferences on a private session bus. This test
+uses Debian's Xfconf service file and requires `desktop-file-validate`.
+
+
+## Credits
+
+The GTK 3 wordmark adapts [In Vitrio’s Vector W8 badge photograph](https://commons.wikimedia.org/wiki/File:Vector_W8_car_badge.jpg) from Wikimedia Commons. The redrawn lettering, amber palette and GTK 3 inscription are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE](LICENSE) for the theme code.

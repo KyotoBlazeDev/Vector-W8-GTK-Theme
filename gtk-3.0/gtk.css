@@ -1,0 +1,434 @@
+@import url("palette.css");
+@import url("../xfce-panel/panel.css");
+
+window, dialog, .background {
+  background-color: @theme_bg_color;
+  color: @theme_fg_color;
+}
+
+label { color: inherit; }
+
+/* Match Xfwm's two-pixel bezel and one-pixel outline. Keep the
+ * resize margin independent of the visible frame on composited desktops. */
+window.csd:not(.popup):not(.tooltip) > decoration {
+  border-radius: 0;
+  margin: 10px;
+  box-shadow: 0 0 0 2px @w8_bezel, 0 0 0 3px @w8_amber,
+              0 3px 6px 3px rgba(0, 0, 0, 0.35);
+}
+
+window.csd:not(.popup):not(.tooltip):backdrop > decoration {
+  box-shadow: 0 0 0 2px @w8_bezel, 0 0 0 3px @w8_edge,
+              0 3px 6px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* Non-composited windows need a real border. */
+window.solid-csd:not(.popup):not(.tooltip) > decoration {
+  border-radius: 0;
+  border: 1px solid @w8_amber;
+  padding: 2px;
+  background-color: @w8_bezel;
+}
+
+window.solid-csd:not(.popup):not(.tooltip):backdrop > decoration {
+  border-color: @w8_edge;
+}
+
+window.background.tiled:not(.popup):not(.tooltip) > decoration,
+window.background.maximized:not(.popup):not(.tooltip) > decoration,
+window.background.fullscreen:not(.popup):not(.tooltip) > decoration {
+  margin: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+button, entry, combobox box.linked, spinbutton, headerbar, .titlebar,
+toolbar, menubar, menu, popover, notebook, tab, frame > border,
+treeview, separator, scrollbar, scrollbar trough, scrollbar slider,
+scale trough, scale highlight, progressbar trough, progressbar progress,
+levelbar trough, levelbar block, switch, switch slider, check, radio,
+tooltip {
+  border-radius: 0;
+}
+
+button, entry, spinbutton, switch, check, radio {
+  background-image: none;
+  border: 1px solid @w8_control_edge;
+  box-shadow: none;
+  text-shadow: none;
+  color: @theme_fg_color;
+}
+
+button {
+  background-color: @w8_control;
+  box-shadow: inset 0 1px #602903, inset 0 -2px #170801;
+  min-height: 20px;
+  padding: 4px 8px;
+}
+
+button.flat, toolbar button {
+  background-color: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+button:hover, button.flat:hover, toolbar button:hover {
+  background-color: @w8_hover;
+  border-color: @w8_hover_edge;
+}
+
+button:active, button:checked, button.flat:active, button.flat:checked,
+toolbar button:active, toolbar button:checked {
+  background-color: @theme_selected_bg_color;
+  border-color: @w8_amber;
+  color: @theme_selected_fg_color;
+}
+
+entry, spinbutton, switch {
+  background-color: @theme_base_color;
+  min-height: 22px;
+}
+
+entry, spinbutton {
+  box-shadow: inset 0 1px #030201;
+  padding: 3px 6px;
+}
+
+button:checked, button:active { box-shadow: inset 0 0 0 1px @w8_readout_bg; }
+/* Match the 30px button height without padding nested controls twice. */
+spinbutton { padding: 0; }
+spinbutton > entry { border: 0; padding: 3px 6px; }
+spinbutton > button { padding: 3px 6px; min-width: 16px; }
+combobox button.combo { min-height: 22px; padding: 3px 4px; }
+button.default:not(:disabled), button.suggested-action:not(:disabled) {
+  border-color: @w8_amber;
+}
+button.destructive-action:not(:disabled):not(:active):not(:checked) { color: @w8_error; }
+
+combobox button arrow {
+  min-width: 16px;
+  min-height: 16px;
+  -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+}
+combobox button arrow:dir(ltr) { margin-left: 4px; }
+combobox button arrow:dir(rtl) { margin-right: 4px; }
+combobox button arrow:not(:disabled) { color: @w8_amber; }
+
+entry:hover, spinbutton:hover, switch:hover,
+checkbutton:hover check, radiobutton:hover radio {
+  border-color: @w8_hover_edge;
+}
+
+button:focus, entry:focus, spinbutton:focus, switch:focus, scale:focus,
+checkbutton:focus, radiobutton:focus, tab:focus, row:focus, .view:focus {
+  outline: 2px solid @w8_amber;
+  outline-offset: -3px;
+}
+
+button:focus, button.flat:focus, toolbar button:focus {
+  box-shadow: inset 0 0 0 2px @w8_amber;
+}
+button:checked:focus, button.flat:checked:focus, toolbar button:checked:focus {
+  box-shadow: inset 0 0 0 2px @theme_selected_fg_color;
+}
+
+entry:focus, spinbutton:focus { border-color: @w8_amber; }
+
+button:checked:focus, tab:checked:focus, row:selected:focus, .view:selected:focus {
+  outline-color: @theme_selected_fg_color;
+}
+
+headerbar, .titlebar, toolbar, menubar {
+  background-image: none;
+  background-color: @w8_bezel;
+  border-bottom: 1px solid @w8_edge;
+  color: @theme_fg_color;
+}
+
+headerbar, toolbar { padding: 4px; }
+headerbar:backdrop, .titlebar:backdrop { color: @w8_muted; }
+
+menu, popover, tooltip {
+  background-color: @w8_bezel;
+  border: 1px solid @w8_edge;
+  color: @theme_fg_color;
+  padding: 4px;
+}
+
+menubar > menuitem { padding: 5px 9px; }
+menu menuitem, popover modelbutton {
+  min-height: 20px;
+  padding: 4px 10px;
+}
+menu separator, popover separator { margin: 4px 6px; }
+menuitem accelerator { margin-left: 18px; color: @w8_muted; }
+menuitem:hover accelerator { color: inherit; }
+menuitem arrow { min-width: 12px; min-height: 12px; }
+menuitem arrow:dir(ltr) { -gtk-icon-source: -gtk-icontheme("pan-end-symbolic"); }
+menuitem arrow:dir(rtl) { -gtk-icon-source: -gtk-icontheme("pan-start-symbolic"); }
+
+/* Thunar uses these classes for its file panes and path buttons. */
+.sidebar:not(.view), .sidebar.view:not(:selected):not(:hover):not(:disabled),
+.sidebar .view:not(:selected):not(:hover):not(:disabled) {
+  background-color: @w8_bezel;
+}
+.standard-view, .sidebar, .preview-pane {
+  border-top: 1px solid @w8_edge;
+}
+.standard-view:drop(active) { border: 2px solid @w8_amber; }
+.location-button { padding: 4px 6px; }
+treeview.view {
+  -GtkTreeView-vertical-separator: 6;
+  -GtkTreeView-horizontal-separator: 6;
+}
+treeview.view header button {
+  padding: 3px 7px;
+  min-height: 20px;
+}
+treeview.view header button:not(:hover):not(:active):not(:disabled) {
+  background-color: @w8_bezel;
+  border-color: @w8_edge;
+  box-shadow: none;
+}
+paned > separator { min-width: 4px; min-height: 4px; }
+paned > separator:hover { background-color: @w8_amber; }
+statusbar { padding: 3px 6px; background-color: @w8_bezel; }
+
+row:hover, treeview.view:hover, iconview.view:hover { background-color: @w8_hover; }
+
+.view, treeview.view, textview text, list, iconview {
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+}
+
+selection, .view:selected, .view:selected:focus, treeview.view:selected,
+row:selected, popover modelbutton:hover:not(:disabled), menuitem:hover:not(:disabled) {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+
+entry selection, textview text selection {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+
+notebook > header {
+  background-color: @w8_bezel;
+  padding: 3px;
+}
+notebook > stack, frame > border { border: 1px solid @w8_edge; }
+notebook > stack {
+  background-color: @theme_bg_color;
+  box-shadow: inset 0 0 0 1px @theme_base_color;
+}
+
+notebook tab {
+  background-color: @w8_control;
+  border: 1px solid @w8_edge;
+  box-shadow: inset 0 1px #602903, inset 0 -1px @theme_base_color;
+  padding: 4px 8px;
+}
+notebook tab:hover:not(:checked):not(:disabled) {
+  background-color: @w8_hover;
+  border-color: @w8_hover_edge;
+}
+notebook tab:checked {
+  background-color: @theme_selected_bg_color;
+  border-color: @w8_amber;
+  box-shadow: inset 0 0 0 1px @w8_readout_bg;
+  color: @theme_selected_fg_color;
+}
+
+notebook > header.top tab:checked:not(:disabled) {
+  background-image: linear-gradient(135deg, @theme_selected_fg_color 3px, transparent 3px);
+  background-repeat: no-repeat;
+  background-size: 6px 6px;
+  background-position: left top;
+}
+separator { background-color: @w8_edge; min-width: 1px; min-height: 1px; }
+
+scrollbar {
+  -GtkScrollbar-has-backward-stepper: false;
+  -GtkScrollbar-has-forward-stepper: false;
+  -GtkScrollbar-has-secondary-backward-stepper: false;
+  -GtkScrollbar-has-secondary-forward-stepper: false;
+  background-color: @w8_bezel;
+}
+scrollbar trough { background-color: @theme_base_color; }
+scrollbar slider {
+  background-color: @w8_control_edge;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+  min-width: 10px;
+  min-height: 10px;
+  margin: 2px;
+}
+scrollbar.vertical slider { min-height: 30px; }
+scrollbar.horizontal slider { min-width: 30px; }
+scrollbar slider:hover { background-color: @w8_hover_edge; }
+scrollbar slider:active { background-color: @w8_amber; }
+
+scale trough, progressbar trough, levelbar trough {
+  background-color: @theme_base_color;
+  border: 1px solid @w8_edge;
+  min-height: 4px;
+  min-width: 4px;
+}
+
+progressbar progress, levelbar block.filled {
+  background-color: @w8_amber;
+  min-height: 4px;
+  min-width: 4px;
+}
+
+button:checked progressbar progress, button:checked levelbar block.filled {
+  background-color: @theme_selected_fg_color;
+}
+button:checked progressbar trough, button:checked levelbar trough {
+  background-color: @w8_hover_edge;
+  border-color: @theme_selected_fg_color;
+}
+
+scale.horizontal { padding: 4px 7px; }
+scale.vertical { padding: 7px 4px; }
+
+scale highlight { background-color: @w8_amber; }
+scale highlight:disabled { background-color: @w8_edge; }
+
+scale slider {
+  background-color: @w8_control;
+  background-image: none;
+  box-shadow: none;
+  border: 1px solid @w8_amber;
+  border-radius: 0;
+  min-width: 12px;
+  min-height: 12px;
+}
+
+scale.horizontal slider { margin: -4px 0; }
+scale.vertical slider { margin: 0 -4px; }
+
+scale slider:hover { background-color: @w8_hover; }
+scale slider:active { background-color: @theme_selected_bg_color; }
+scale slider:disabled { border-color: @w8_edge; }
+
+/* Xfce brightness and volume scales sit inside a highlighted menu row. */
+menuitem:hover:not(:disabled) scale:not(:disabled) trough {
+  background-color: @w8_hover_edge;
+  border-color: @theme_selected_fg_color;
+}
+menuitem:hover:not(:disabled) scale:not(:disabled) highlight {
+  background-color: @theme_selected_fg_color;
+}
+menuitem:hover:not(:disabled) scale:not(:disabled) slider {
+  background-color: @theme_selected_fg_color;
+  border-color: @w8_hover_edge;
+}
+
+switch slider {
+  background-color: @w8_control_edge;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 2px;
+}
+
+switch:checked slider { background-color: @w8_amber; }
+
+check, radio {
+  background-color: @theme_base_color;
+  min-width: 14px;
+  min-height: 14px;
+  margin: 2px;
+}
+
+checkbutton > check, radiobutton > radio { margin: 2px 4px; }
+
+check:checked, radio:checked, check:indeterminate {
+  background-color: @theme_selected_bg_color;
+  border-color: @w8_amber;
+  color: @theme_selected_fg_color;
+}
+
+check:checked { -gtk-icon-source: -gtk-icontheme("object-select-symbolic"); }
+check:indeterminate { -gtk-icon-source: -gtk-icontheme("list-remove-symbolic"); }
+radio:checked { -gtk-icon-source: -gtk-icontheme("media-record-symbolic"); }
+
+/* Terminal overlays its exit notice on live text. Paint the revealed
+ * content so the background follows the slide animation. */
+infobar > revealer > box {
+  background-color: @w8_bezel;
+  color: @theme_fg_color;
+  border-bottom: 1px solid @w8_amber;
+}
+infobar.warning > revealer > box { border-color: @w8_warning; }
+infobar.error > revealer > box { border-color: @w8_error; }
+
+.error { color: @w8_error; }
+.warning { color: @w8_warning; }
+
+headerbar button.titlebutton, .titlebar button.titlebutton {
+  border-radius: 0;
+  min-width: 19px;
+  min-height: 19px;
+  padding: 2px;
+}
+
+/* Keep disabled indicators legible even when checked. */
+button:disabled, button.flat:disabled, toolbar button:disabled,
+entry:disabled, spinbutton:disabled, switch:disabled, notebook tab:disabled,
+check:disabled, radio:disabled {
+  background-color: @theme_bg_color;
+  border-color: @w8_edge;
+  box-shadow: none;
+  color: @insensitive_fg_color;
+}
+
+button:checked:disabled, notebook tab:checked:disabled,
+check:checked:disabled, radio:checked:disabled, check:indeterminate:disabled {
+  background-color: @w8_control;
+  border-color: @insensitive_fg_color;
+}
+
+label:disabled, menuitem:disabled, row:disabled, .view:disabled,
+textview:disabled text, image:disabled, arrow:disabled {
+  color: @insensitive_fg_color;
+}
+
+row:disabled, .view:disabled, treeview.view:disabled, iconview.view:disabled {
+  background-color: @theme_base_color;
+}
+
+switch:disabled slider, scrollbar slider:disabled {
+  background-color: @w8_edge;
+}
+
+row:selected:disabled, .view:selected:disabled {
+  background-color: @w8_control;
+}
+
+/* Xfdesktop otherwise uses the selection foreground even over bare wallpaper. */
+XfdesktopIconView.view {
+  background-color: transparent;
+}
+XfdesktopIconView.view:active { color: @theme_selected_bg_color; }
+XfdesktopIconView.rubberband {
+  background-color: alpha(@theme_selected_bg_color, 0.2);
+  border: 1px solid @theme_selected_bg_color;
+  border-radius: 0;
+}
+
+XfdesktopIconView.view.label,
+XfdesktopIconView.view.label:not(:selected):backdrop {
+  background-color: transparent;
+  color: @theme_fg_color;
+  text-shadow: 0 1px 2px black, 0 0 1px black;
+}
+
+XfdesktopIconView.view.label:selected,
+XfdesktopIconView.view.label:selected:backdrop {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+  text-shadow: none;
+}

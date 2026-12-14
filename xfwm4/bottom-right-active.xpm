@@ -1,0 +1,10 @@
+/* XPM */
+static const char * bottom_right_active[] = {
+"3 3 3 1",
+". c #100601",
+"+ c #c97814",
+"  c None",
+"..+",
+".+ ",
+"+  "
+};

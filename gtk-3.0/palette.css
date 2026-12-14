@@ -1,0 +1,24 @@
+@define-color theme_bg_color #200c03;
+@define-color theme_fg_color #de922d;
+@define-color theme_base_color #100601;
+@define-color theme_text_color #de922d;
+@define-color theme_selected_bg_color #c97814;
+@define-color theme_selected_fg_color #200c03;
+@define-color insensitive_fg_color #d09154;
+@define-color insensitive_bg_color #200c03;
+@define-color borders #944908;
+@define-color w8_error #ff9b83;
+@define-color w8_warning #ffcc79;
+@define-color success_color #bccb9b;
+
+@define-color w8_bezel #100601;
+@define-color w8_control #331401;
+@define-color w8_hover #522404;
+@define-color w8_edge #944908;
+@define-color w8_amber #c97814;
+@define-color w8_muted #d09154;
+@define-color w8_readout_bg #030201;
+@define-color w8_readout_edge #a55c0c;
+@define-color w8_control_edge #b27020;
+@define-color w8_hover_edge #f0aa45;
+@define-color theme_unfocused_bg_color @theme_bg_color;
