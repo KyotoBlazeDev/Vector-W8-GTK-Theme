@@ -31,7 +31,7 @@ An opaque notification keeps the exit message readable over terminal output. The
 Vector W8 (1989–1993) was a sports car produced by the American automotive manufacturer Vector Aeromotive Corporation from 1989 to 1993. It was one of the few independently designed and built American supercars of its era, created by Gerald Wiegert. Only a very small number of examples were made (roughly 17–22 in total). The car featured a distinctive angular, wedge-shaped body inspired by fighter-jet design, scissor doors, and a twin-turbocharged V8 engine. It remains a rare and notable example of 1980s–1990s American supercar ambition.
 
 ## Replication for GTK theme in Xfce
-I replicated the Vector W8 screen colors from several web sources we adapted; it's now independent of the replica colors to make it look more fighter jet-inspired.
+The amber-on-black gauges in [Road & Track’s Vector W8 dashboard photograph](https://hips.hearstapps.com/roadandtrack/assets/16/42/gallery-1463590885-vector-w8-twinturbo-3.jpg) inspired the segmented progress bars and continuous level meters in GTK 3 and 4. The surrounding controls use a darker brown palette for a fighter-jet cockpit feel.
 
 ## Install for your user
 

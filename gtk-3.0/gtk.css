@@ -1,5 +1,6 @@
 @import url("palette.css");
 @import url("../xfce-panel/panel.css");
+@import url("instruments.css");
 
 window, dialog, .background {
   background-color: @theme_bg_color;

@@ -1,0 +1,28 @@
+/* W8 display gauges. Leave discrete level bars to GTK's own block layout. */
+progressbar.horizontal > trough, progressbar.vertical > trough,
+levelbar.horizontal > trough, levelbar.vertical > trough {
+  background-color: @w8_readout_bg;
+  border-color: @w8_readout_edge;
+}
+progressbar.horizontal > trough > progress, progressbar.vertical > trough > progress,
+levelbar.continuous > trough > block.filled {
+  background-color: @w8_gauge;
+  border: none;
+  background-repeat: repeat;
+}
+progressbar.horizontal > trough > progress,
+levelbar.horizontal.continuous > trough > block.filled {
+  min-height: 8px;
+  background-image: linear-gradient(to right, transparent 87.5%, @w8_readout_bg 87.5%);
+  background-size: 8px 100%;
+}
+progressbar.vertical > trough > progress,
+levelbar.vertical.continuous > trough > block.filled {
+  min-width: 8px;
+  background-image: linear-gradient(to top, transparent 87.5%, @w8_readout_bg 87.5%);
+  background-size: 100% 8px;
+}
+button:checked progressbar > trough > progress,
+button:checked levelbar.continuous > trough > block.filled {
+  background: @theme_selected_fg_color;
+}
