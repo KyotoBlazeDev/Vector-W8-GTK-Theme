@@ -225,6 +225,11 @@ Try 24 px at 1× or 48 px at 2×. To rebuild the included files after editing
 the shapes, run `/usr/bin/python3 cursors/build.py` with PyGObject, GdkPixbuf,
 SVG support and `xcursorgen` installed.
 
+## Fonts
+This included fonts are optional, it can be installed. Compass 1101 is an independent historical recreation of the bitmap typeface found in the GRiD Compass 1101. The TrueType implementation was newly generated from the original raster character patterns for digital preservation.
+
+No original BIOS executable code is included. All trademarks belong to their respective owners. This project is unaffiliated with and is not endorsed by GRiD Systems Corporation or its successors.
+
 ## Verification
 
 Run `/usr/bin/python3 tests/theme-assets.py` to check frame
