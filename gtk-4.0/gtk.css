@@ -1,6 +1,12 @@
 /* Retain GTK's native sizing, state icons and accessibility affordances. */
 @import url("resource:///org/gtk/libgtk/theme/Default/gtk-dark.css");
 @import url("../gtk-3.0/instruments.css");
+
+/* GTK's negative margins compensate for a border our gauges remove. */
+progressbar.horizontal > trough > progress,
+progressbar.vertical > trough > progress {
+  margin: 0;
+}
 @import url("../gtk-3.0/palette.css");
 
 window.background, .background, notebook > stack:not(:only-child), notebook > stack, viewport, scrolledwindow {
