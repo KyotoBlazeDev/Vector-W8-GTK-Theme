@@ -11,3 +11,7 @@ The photograph shows the Vector W8 badge at the Goodwood Festival of Speed. The 
 ## Petersen Automotive Museum
 
 [Vector W8 at the Petersen Automotive Museum, Los Angeles](https://commons.wikimedia.org/wiki/File:Vector_W8_at_the_Petersen_Automotive_Museum,_Los_Angeles.jpg) by Guywelch2000, 8 June 2026, via Wikimedia Commons. Licensed under [CC BY 4.0 International](https://creativecommons.org/licenses/by/4.0/). Resized to 1,280 × 853.
+
+## Vector W8 side profile
+
+[VectorV8.png](https://commons.wikimedia.org/wiki/File:VectorV8.png) by Malyszkz, 25 December 2009, via Wikimedia Commons. The [amber SVG](vector-w8-outline.svg) redraws the silhouette, glazing, body panels and wheels as simplified line art for the GRUB chassis display. Source and standalone outline are licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).

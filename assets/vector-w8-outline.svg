@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="876" height="228" viewBox="-5 -5 876 228" role="img" aria-labelledby="title desc">
+  <title id="title">Vector W8 • amber chassis outline</title>
+  <desc id="desc">Right-facing side elevation with a closed scissor door, twin side intakes and seven-blade wheels. Redrawn in amber from VectorV8.png by Malyszkz, 2009. CC BY 3.0.</desc>
+  <metadata>Source https://commons.wikimedia.org/wiki/File:VectorV8.png • License https://creativecommons.org/licenses/by/3.0/</metadata>
+  <defs>
+    <path id="blade" d="M-19-20 Q-26-22-17-26 L-7-30 Q-3-31-2-27 L0-20 Q1-16-5-17Z"/>
+    <g id="wheel" stroke="#ffad38" stroke-width="2.5" fill="none">
+      <circle r="63.5"/>
+      <circle r="51" stroke="#b86418" stroke-width="1.8"/>
+      <circle r="44.5"/>
+      <circle r="39" stroke-width="1.5"/>
+      <circle r="16"/>
+      <circle r="8" stroke-width="1.8"/>
+      <g fill="#ffad38" stroke="none">
+        <use xlink:href="#blade"/>
+        <use xlink:href="#blade" transform="rotate(51.43)"/>
+        <use xlink:href="#blade" transform="rotate(102.86)"/>
+        <use xlink:href="#blade" transform="rotate(154.29)"/>
+        <use xlink:href="#blade" transform="rotate(205.71)"/>
+        <use xlink:href="#blade" transform="rotate(257.14)"/>
+        <use xlink:href="#blade" transform="rotate(308.57)"/>
+      </g>
+    </g>
+  </defs>
+  <g fill="none" stroke="#ffab32" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke-width="3.4" d="M2 16 Q36 15 91 35 L140 32 H165 V30 H178 V32 L201 29 L221 26
+      C259 17 306 2 327 1 Q436-1 487 12 L622 54 Q748 80 830 105
+      C853 112 865 115 864 123 Q862 145 834 154 Q808 174 750 181
+      Q740 183 738 173 C724 103 717 86 650 85 Q605 84 592 107 L570 156
+      L576 191 L205 188 L219 155 Q204 128 177 96 Q164 80 122 81 L87 80
+      C55 81 35 119 40 171 L22 167 Q13 152 4 125 L1 124 V115 H19 V107
+      L4 104 L6 96 H22 L23 90 L8 87 L15 64 L21 53 V42 Q2 32 2 16Z"/>
+    <g stroke-width="2">
+      <path d="M21 53 L315 48 L354 2 M91 35 L128 50 M112 43 L121 34 M132 33 L136 45 L210 44 Q273 15 326 2 M10 80 H87"/>
+      <path d="M315 48 L358 145 Q359 148 363 148 H505 Q509 148 512 144 L585 59 L631 63 L632 85 M585 59 L584 50 L465 9 M631 63 Q710 73 830 105 L807 151 L733 154"/>
+      <path d="M219 155 Q360 152 570 156 M207 185 L573 188 M739 157 L832 154 M758 178 L755 160 L812 158 Q767 161 773 175"/>
+      <path d="M327 48 L360 9 Q449 8 475 18 L574 59 Q559 72 491 83 Q484 84 485 76 Q404 80 370 76 Q346 71 327 48Z"/>
+      <path d="M329 48 L394 49 L420 15 Q457 15 476 22 L447 54 L394 52 V49 M403 48 L422 20 L467 24 L445 49Z M485 76 Q487 56 505 56 L574 59 M503 56 L501 47 L467 33"/>
+      <path d="M240 57 H302 Q308 57 310 63 L340 131 Q341 135 335 135 L293 136 Q286 136 282 130 L237 66 Q233 57 240 57Z"/>
+      <path d="M317 94 L266 92 Q257 92 253 84 L246 71 Q243 63 251 63 L302 64 M318 98 H274 Q265 98 271 107 L284 127 Q287 132 294 132 L334 131"/>
+      <rect x="349" y="84" width="36" height="14" rx="2"/>
+      <path d="M358 89 H381 M224 181 L231 162 L282 160 L275 180Z M517 164 H560 L564 183 H523Z"/>
+    </g>
+    <g fill="#ffb844" stroke="none">
+      <path d="M141 32 H166 L164 41 H143Z M176 31 L202 28 L196 41 H175Z M774 121 L799 123 L798 131 L772 130Z"/>
+      <path d="M4 107 L18 109 V113 H3Z M9 89 L21 91 V95 H8Z M297 161 H368 L357 169 H292Z"/>
+    </g>
+    <use xlink:href="#wheel" x="115" y="152"/>
+    <use xlink:href="#wheel" x="651" y="152"/>
+  </g>
+</svg>

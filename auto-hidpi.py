@@ -1,5 +1,6 @@
 #!/usr/bin/python3
 """Keep Vector W8 Xfwm frames in sync with the Xfce session scale."""
+import os
 import sys
 from gi.repository import Gio, GLib
 
@@ -53,6 +54,11 @@ def command(app, invocation):
 
 
 if __name__ == "__main__":
+    # A Wayland compositor owns its decorations. Leave the X11 profile alone.
+    session = os.environ.get("XDG_SESSION_TYPE")
+    wayland = session == "wayland" or (not session and os.environ.get("WAYLAND_DISPLAY"))
+    if wayland and "--stop" not in sys.argv:
+        sys.exit(0)
     app = Gio.Application(application_id="org.vectorw8.AutoHiDPI",
                           flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
     app.connect("command-line", command)

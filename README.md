@@ -27,7 +27,18 @@ An opaque notification keeps the exit message readable over terminal output. The
 
 ![Volume Control with amber sliders and an inverted Output Devices tab](assets/previews/volume-control.png)
 
+## Vector W8 GRUB boot menu
+
+![GRUB menu with CIP-Core Xfce selected beneath an amber Vector W8 chassis display](grub/preview.png)
+
+[Preview the optional boot menu in QEMU](grub/README.md) without changing your bootloader.
+
 ## Background
+
+![Amber side profile of the Vector W8 showing its wedge-shaped nose, twin side intakes and rear spoiler](assets/vector-w8-outline.svg)
+
+The amber outline adapts [VectorV8.png by Malyszkz](https://commons.wikimedia.org/wiki/File:VectorV8.png) under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
 Vector W8 (1989–1993) was a sports car produced by the American automotive manufacturer Vector Aeromotive Corporation from 1989 to 1993. It was one of the few independently designed and built American supercars of its era, created by Gerald Wiegert. Only a very small number of examples were made (roughly 17–22 in total). The car featured a distinctive angular, wedge-shaped body inspired by fighter-jet design, scissor doors, and a twin-turbocharged V8 engine. It remains a rare and notable example of 1980s–1990s American supercar ambition.
 
 ## Replication for GTK theme in Xfce
@@ -155,6 +166,35 @@ applies to the whole session. Reinstalling with `./install.sh` preserves a disab
 Use `./install.sh --auto-hidpi` to enable it again. Disable it in
 **Session and Startup → Application Autostart** and log out and back in,
 or run `./uninstall.sh` to remove all managed components.
+
+The helper skips Wayland sessions and leaves unsupported scale values alone.
+It uses a single Xfce scale for the session and does not implement fractional
+or per-monitor scaling.
+
+### Testing HiDPI on Xfce 4.22
+
+The [Xfce 4.22 roadmap](https://wiki.xfce.org/releng/4.22/roadmap) tracks
+development. Automatic scaling of custom Xfwm4 frames is unverified. Keep
+both frame sizes available when testing a new release.
+
+Run `bash tests/hidpi-status.sh` from the checkout to inspect the session,
+GTK theme, scale, fonts, Xfwm4 selection and helper status without changing
+settings. On Wayland, the saved Xfwm4 selection may be unrelated to the
+visible decorations.
+
+To check for double scaling on X11, use a test login with Auto HiDPI off.
+
+1. Select **Vector-W8** frames at 1×. Run `bash tests/hidpi-status.sh --measure`
+   and click an unmaximized window with an Xfwm4 title bar. Record the
+   left and right widths. This step needs `xprop`.
+2. Switch to 2×, keeping **Vector-W8** selected. Reopen the same app and
+   repeat the measurement. If both sides already doubled, keep the base
+   theme and leave Auto HiDPI off. If they stayed the same, try
+   **Vector-W8-xhdpi** and verify that the widths double only once.
+3. At both scales, run `python3 tests/gauges.py`. Check GTK 3 and GTK 4
+   segment spacing, text clipping, panel icons and the workspace switcher.
+   Return to 1× and check that the original frame widths return with
+   **Vector-W8** selected.
 
 ### Manual selection
 

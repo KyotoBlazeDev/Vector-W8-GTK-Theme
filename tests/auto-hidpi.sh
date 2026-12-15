@@ -10,6 +10,7 @@ export XDG_CONFIG_HOME="$HOME/config" XDG_CACHE_HOME="$HOME/cache"
 export XDG_RUNTIME_DIR="$HOME/run"
 mkdir -m 700 "$XDG_RUNTIME_DIR"
 unset DISPLAY WAYLAND_DISPLAY
+export XDG_SESSION_TYPE=x11
 timeout 30 dbus-run-session -- bash -eu <<'SESSION'
 desktop="$XDG_CONFIG_HOME/autostart/vector-w8-hidpi.desktop"
 helper="$XDG_DATA_HOME/themes/Vector-W8/auto-hidpi.py"
@@ -33,10 +34,26 @@ server=$!
 sleep .3
 theme -n -t string -s Vector-W8
 scale -n -t int -s 2
+XDG_SESSION_TYPE=wayland timeout 3 /usr/bin/python3 "$helper"
+XDG_SESSION_TYPE= WAYLAND_DISPLAY=wayland-0 timeout 3 /usr/bin/python3 "$helper"
+check Vector-W8
+bash tests/hidpi-status.sh | grep -Fx 'Xfwm4 theme: Vector-W8'
+check Vector-W8
 /usr/bin/python3 "$helper" &
 pid=$!
 check Vector-W8-xhdpi
+bash tests/hidpi-status.sh | grep -Fx 'Auto HiDPI: running'
+XDG_SESSION_TYPE=wayland bash tests/hidpi-status.sh --measure | grep -Fx 'X11 frame measurement skipped.'
 /usr/bin/python3 "$helper"
+# Unknown scales must preserve the selected frame in either direction.
+scale -s 3
+/usr/bin/python3 "$helper"
+check Vector-W8-xhdpi
+theme -s Vector-W8
+/usr/bin/python3 "$helper"
+check Vector-W8
+scale -s 2
+check Vector-W8-xhdpi
 scale -s 1
 check Vector-W8
 theme -s Default
