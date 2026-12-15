@@ -18,7 +18,8 @@ if Gtk.init_check()[0]:
     errors = []
     css = Gtk.CssProvider()
     css.connect("parsing-error", lambda provider, section, error: errors.append(error))
-    css.load_from_path("gtk-3.0/gtk.css")
+    for name in ("gtk.css", "gtk-dark.css"):
+        css.load_from_path("gtk-3.0/" + name)
     assert not errors, errors
 else:
     print("No display, skipping GTK CSS parsing")
@@ -50,6 +51,7 @@ with TemporaryDirectory() as tmp:
         subprocess.run(["./install.sh"], env=env, check=True)
         assert not (base / "data/icons").exists()
         assert (theme / "gtk-3.0/gtk.css").is_file()
+        assert (theme / "gtk-3.0/gtk-dark.css").is_file()
         assert (theme / "gtk-4.0/gtk.css").is_file()
         assert (theme / "gtk-4.0/gtk-dark.css").is_file()
     (theme / "edited").touch()

@@ -62,6 +62,49 @@ The theme supports GTK 3 and GTK 4 applications, the GTK 3 Xfce panel and Xfwm4 
 
 If GTK 4 apps keep another theme, check `~/.config/gtk-4.0/gtk.css` for global overrides. Back up any custom rules before changing them. Reopen the affected applications after changing the theme.
 
+### Recommended fonts (optional)
+
+For a pixelated cockpit look, try these VGA fonts from the Chicago95 bundle.
+In **Settings → Appearance → Fonts**, choose the following settings.
+
+| Xfce setting | Font | Suggested size |
+| --- | --- | --- |
+| Default font | Less Perfect DOS VGA | 10 pt |
+| Default monospace font | More Perfect DOS VGA | 10 pt |
+
+Vector W8 works with your existing fonts. The installer leaves your font
+settings unchanged and does not install either font.
+
+### Optional dark mode for other apps
+
+GTK 3 and GTK 4 include dark stylesheets. Selecting Vector W8 does not change
+your desktop color preference. To request dark mode across compatible apps
+for your account, run the installer with the optional flag.
+
+```sh
+./install.sh --prefer-dark --dry-run
+./install.sh --prefer-dark
+```
+
+You can combine this with `--auto-hidpi`. The flag uses PyGObject and the
+writable GSettings key `org.gnome.desktop.interface color-scheme` when
+available. If support is missing, the theme still installs. Ordinary updates
+leave the preference alone. Uninstall restores the prior setting, including
+an unset default, if the installer changed it and it still reads
+`prefer-dark`. If restoration is unavailable, the installer keeps the
+record so you can retry `./uninstall.sh` in your desktop session.
+
+Reopen affected apps after changing the preference. Results vary across
+Xfce distributions and desktop portal backends.
+
+- **libadwaita** apps may use their own dark palette without the amber styling.
+- **Flatpak** apps may receive the portal preference even when the sandbox
+  cannot load the host theme.
+- **Electron** apps may have their own appearance setting. Select the system
+  option where available.
+- **Qt** apps use their own styles and palettes. Check your Qt platform
+  theme or the app’s appearance settings if they stay light.
+
 ## Uninstall and restore
 
 Switch away from Vector W8 in Xfce before removing it. Use the same account
@@ -148,6 +191,9 @@ Run `/usr/bin/python3 tests/theme-assets.py` to check frame
 dimensions, cursor rebuilds and installer rollback copies in a
 temporary directory. GTK CSS parsing requires a graphical session. The cursor
 check requires `xcursorgen`.
+
+Run `/usr/bin/python3 tests/dark-mode.py` to check opt-in and restoration
+with an isolated keyfile backend and the GNOME desktop interface schema.
 
 Run `bash tests/auto-hidpi.sh` to exercise scale changes, theme selection,
 Xfconf restarts and autostart preferences on a private session bus. This test

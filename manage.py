@@ -86,13 +86,71 @@ def move(source, destination, undo):
     undo.callback(destination.rename, source)
 
 
+SCHEME = "color-scheme"
+
+
+def color_settings():
+    # The theme itself needs neither PyGObject nor GNOME schemas.
+    try:
+        from gi.repository import Gio
+    except ImportError:
+        return None
+    source = Gio.SettingsSchemaSource.get_default()
+    schema = source and source.lookup("org.gnome.desktop.interface", True)
+    if not schema or not schema.has_key(SCHEME):
+        return None
+    return Gio.Settings.new_full(schema, None, None)
+
+
+def write_scheme(settings, value):
+    if value is None:
+        settings.reset(SCHEME)
+    elif not settings.set_string(SCHEME, value):
+        return False
+    settings.sync()
+    saved = settings.get_user_value(SCHEME)
+    return (saved.unpack() if saved else None) == value
+
+
+def update_scheme(args, record, undo):
+    installing = args.action == "install"
+    if not (args.prefer_dark if installing else "previous_scheme" in record):
+        return
+    settings = color_settings()
+    if settings is None or not settings.is_writable(SCHEME):
+        print("Color preference unavailable or locked. Skipping.", file=sys.stderr)
+        return
+    current = settings.get_string(SCHEME)
+    if installing and current == "prefer-dark":
+        print("Dark mode already preferred.")
+        return
+    if not installing and current != "prefer-dark":
+        print("Keeping your changed color preference.")
+        record.pop("previous_scheme")
+        return
+    target = "prefer-dark" if installing else record["previous_scheme"]
+    print("Set desktop color preference to", target or "system default")
+    if args.dry_run:
+        return
+    old = settings.get_user_value(SCHEME)
+    previous = old.unpack() if old else None
+    if not write_scheme(settings, target):
+        print("Could not save desktop color preference.", file=sys.stderr)
+        return
+    undo.callback(write_scheme, settings, previous)
+    if installing:
+        record["previous_scheme"] = previous
+    else:
+        record.pop("previous_scheme")
+
+
 def update(args):
     record = json.loads(RECORD.read_text()) if RECORD.exists() else {}
     installing = args.action == "install"
-    keys = list(record)
+    keys = [key for key in record if key != "previous_scheme"]
     if installing:
         keys = [k for k in TARGETS if k != "autostart" or args.auto_hidpi or k in record]
-    if not keys:
+    if not keys and not record:
         print("No managed installation found.")
         return
 
@@ -141,6 +199,7 @@ def update(args):
                                "hash": fingerprint(tmp / "new")}
             pending.append((target, backup, tmp, exists, changed, old))
 
+        update_scheme(args, record, undo)
         if args.dry_run:
             return
         for target, backup, tmp, exists, changed, old in pending:
@@ -156,7 +215,12 @@ def update(args):
             elif old["original"]:
                 move(backup, target, undo)
 
-        if installing:
+        if not installing:
+            for key in keys:
+                del record[key]
+            if record:
+                print("Color preference restore pending. Retry uninstall in a writable session.")
+        if record:
             temp = RECORD.with_suffix(".tmp")
             temp.write_text(json.dumps(record, indent=2) + "\n")
             temp.replace(RECORD)
@@ -172,7 +236,11 @@ def main():
     parser.add_argument("action", choices=("install", "uninstall"))
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without writing")
     parser.add_argument("--auto-hidpi", action="store_true", help="Start frame scaling at Xfce login")
+    parser.add_argument("--prefer-dark", action="store_true",
+                        help="Request dark mode for apps using the desktop color preference")
     args = parser.parse_args()
+    if args.prefer_dark and args.action != "install":
+        parser.error("--prefer-dark only applies to installation")
     if args.auto_hidpi and args.action != "install":
         parser.error("--auto-hidpi only applies to installation")
     if args.dry_run:
