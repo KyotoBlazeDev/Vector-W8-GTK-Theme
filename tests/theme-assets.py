@@ -1,5 +1,6 @@
 #!/usr/bin/python3
 """Check theme resources without installing anything in the user profile."""
+from configparser import ConfigParser
 import os
 from pathlib import Path
 import shutil
@@ -14,6 +15,11 @@ from gi.repository import GdkPixbuf, Gtk
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
+# Setting this app preference inside the theme can stall Xfce Appearance.
+settings = ConfigParser()
+settings.read("gtk-3.0/settings.ini")
+assert "gtk-application-prefer-dark-theme" not in settings["Settings"]
+
 if Gtk.init_check()[0]:
     errors = []
     css = Gtk.CssProvider()
