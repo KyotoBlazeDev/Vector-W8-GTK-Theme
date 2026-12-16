@@ -75,7 +75,17 @@ If GTK 4 apps keep another theme, check `~/.config/gtk-4.0/gtk.css` for global o
 
 ### Recommended fonts (optional)
 
-For a pixelated cockpit look, try these VGA fonts from the Chicago95 bundle.
+For a compact pixel font, open [Compass 1101 UI](fonts/Compass1101UI.ttf)
+in a font viewer and choose **Install**. Under **Settings → Appearance → Fonts**,
+select **Compass 1101 UI** as the default font and try 10 pt. This variant
+keeps digits equally wide and uses proportional spacing for text.
+
+For terminals and other fixed-width text, use the original
+[Compass 1101](fonts/Compass1101.ttf) as the default monospace font.
+To rebuild the UI variant from the original, install FontTools and run
+`python3 fonts/build-ui.py`.
+
+You can also use these VGA fonts from the Chicago95 bundle.
 In **Settings → Appearance → Fonts**, choose the following settings.
 
 | Xfce setting | Font | Suggested size |
@@ -84,7 +94,7 @@ In **Settings → Appearance → Fonts**, choose the following settings.
 | Default monospace font | More Perfect DOS VGA | 10 pt |
 
 Vector W8 works with your existing fonts. The installer leaves your font
-settings unchanged and does not install either font.
+settings unchanged and does not install any fonts.
 
 ### Optional dark mode for other apps
 

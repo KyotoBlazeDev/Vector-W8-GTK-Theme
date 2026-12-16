@@ -183,6 +183,10 @@ treeview.view {
   -GtkTreeView-vertical-separator: 6;
   -GtkTreeView-horizontal-separator: 6;
 }
+/* Leave room between property names and values in notebook detail panes. */
+notebook scrolledwindow treeview.view {
+  -GtkTreeView-horizontal-separator: 10;
+}
 treeview.view header button {
   padding: 3px 7px;
   min-height: 20px;
@@ -210,6 +214,21 @@ row:selected, popover modelbutton:hover:not(:disabled), menuitem:hover:not(:disa
 }
 
 entry selection, textview text selection {
+  background-color: @theme_selected_bg_color;
+  color: @theme_selected_fg_color;
+}
+
+calendar {
+  background-color: @theme_base_color;
+  color: @theme_text_color;
+  border: 1px solid @w8_edge;
+  padding: 5px;
+}
+/* GTK 3 measures weekday headings and date cells separately. */
+calendar.day-name, calendar.day-number, calendar.week-number { padding: 2px 4px; }
+calendar.highlight { color: @w8_gauge; }
+calendar:indeterminate { color: alpha(@theme_text_color, 0.55); }
+calendar:selected {
   background-color: @theme_selected_bg_color;
   color: @theme_selected_fg_color;
 }
